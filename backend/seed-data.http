@@ -1,0 +1,144 @@
+### Sample API requests to seed data
+### You can use this with REST Client extension in VS Code
+### Or use curl commands from the terminal
+
+### Create Producers
+
+POST http://localhost:3001/producers
+Content-Type: application/json
+
+{
+  "name": "Zara",
+  "description": "Spanish fast-fashion retailer",
+  "website": "https://www.zara.com"
+}
+
+###
+
+POST http://localhost:3001/producers
+Content-Type: application/json
+
+{
+  "name": "H&M",
+  "description": "Swedish multinational clothing-retail company",
+  "website": "https://www.hm.com"
+}
+
+###
+
+POST http://localhost:3001/producers
+Content-Type: application/json
+
+{
+  "name": "Nike",
+  "description": "American athletic footwear and apparel corporation",
+  "website": "https://www.nike.com"
+}
+
+### Create Clothing Items (Note: Replace producerId with actual IDs from created producers)
+
+POST http://localhost:3001/clothing-items
+Content-Type: application/json
+
+{
+  "name": "White Cotton T-Shirt",
+  "description": "Classic white cotton t-shirt",
+  "category": "top",
+  "imageUrl": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+  "color": "white",
+  "size": "M",
+  "price": 19.99,
+  "producerId": 1
+}
+
+###
+
+POST http://localhost:3001/clothing-items
+Content-Type: application/json
+
+{
+  "name": "Blue Denim Jeans",
+  "description": "Classic blue denim jeans",
+  "category": "bottom",
+  "imageUrl": "https://images.unsplash.com/photo-1542272454315-7f6d20e0d1ea?w=400",
+  "color": "blue",
+  "size": "M",
+  "price": 49.99,
+  "producerId": 1
+}
+
+###
+
+POST http://localhost:3001/clothing-items
+Content-Type: application/json
+
+{
+  "name": "Red Hoodie",
+  "description": "Comfortable red hoodie",
+  "category": "outerwear",
+  "imageUrl": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400",
+  "color": "red",
+  "size": "L",
+  "price": 39.99,
+  "producerId": 2
+}
+
+###
+
+POST http://localhost:3001/clothing-items
+Content-Type: application/json
+
+{
+  "name": "Black Sneakers",
+  "description": "Comfortable black sneakers",
+  "category": "shoes",
+  "imageUrl": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400",
+  "color": "black",
+  "size": "42",
+  "price": 89.99,
+  "producerId": 3
+}
+
+###
+
+POST http://localhost:3001/clothing-items
+Content-Type: application/json
+
+{
+  "name": "Summer Dress",
+  "description": "Light floral summer dress",
+  "category": "dress",
+  "imageUrl": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
+  "color": "floral",
+  "size": "S",
+  "price": 59.99,
+  "producerId": 2
+}
+
+###
+
+POST http://localhost:3001/clothing-items
+Content-Type: application/json
+
+{
+  "name": "Baseball Cap",
+  "description": "Classic black baseball cap",
+  "category": "hat",
+  "imageUrl": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400",
+  "color": "black",
+  "size": "One Size",
+  "price": 24.99,
+  "producerId": 3
+}
+
+### Get all producers
+GET http://localhost:3001/producers
+
+### Get all clothing items
+GET http://localhost:3001/clothing-items
+
+### Get clothing items filtered by category
+GET http://localhost:3001/clothing-items?category=top
+
+### Get clothing items filtered by producer
+GET http://localhost:3001/clothing-items?producerId=1
